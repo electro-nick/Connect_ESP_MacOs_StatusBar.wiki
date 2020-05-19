@@ -1,6 +1,9 @@
 ![](https://github.com/electro-nick/Connect_ESP_MacOs_StatusBar/blob/master/Images/app.png)
 
-Ссылки: **[YouTube Канал](https://www.youtube.com/channel/UCM-XygZwEYf7gJTsNsHrFew)**, **[Группа ВК](https://vk.com/public_electro_nick)**, **[Сайт с проектами](http://electro-nick.ru)**
+Ссылки: 
+* **[YouTube Канал](https://www.youtube.com/channel/UCM-XygZwEYf7gJTsNsHrFew)**
+* **[Группа ВК](https://vk.com/public_electro_nick)**
+* **[Сайт с проектами и детальным описанием](http://electro-nick.ru)**
 
 ### Активация Статус бар приложения:
 В файле **info.plist** добавить параметр `Application is agent (UIElement)` и придать ему значение: `YES`
