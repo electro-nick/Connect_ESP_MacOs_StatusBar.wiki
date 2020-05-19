@@ -1,15 +1,18 @@
-Welcome to the Connect_ESP_MacOs_StatusBar wiki!
+![](https://github.com/electro-nick/Connect_ESP_MacOs_StatusBar/blob/master/Images/app.png)
 
 Ссылки: **[YouTube Канал](https://www.youtube.com/channel/UCM-XygZwEYf7gJTsNsHrFew)**, **[Группа ВК](https://vk.com/public_electro_nick)**, **[Сайт с проектами](http://electro-nick.ru)**
 
-![](https://github.com/electro-nick/Connect_ESP_MacOs_StatusBar/blob/master/Images/app.png)
+### Активация Статус бар приложения:
+В файле **info.plist** добавить параметр `Application is agent (UIElement)` и придать ему значение: `YES`
 
-### Первое что необходимо, это сказать приложению что бы оно было в статус баре. Для этого 
+**Примечание:**
+* Если не хотим что бы вместе с приложением в статус баре запускалась декстопная версия, то убираем инициализацию `ViewController` в `Main.storyboard`
 
+![](https://github.com/electro-nick/Connect_ESP_MacOs_StatusBar/blob/master/Images/img2.png)
 
+### Скрыть приложение при клике на область экрана
 
-
-### Для того что бы при нажатии на любую часть экрана у нас скрывался статус бар необходимо:
+Для того, что бы при нажатии на любую часть экрана у нас скрывалось приложение в статус бар нам необходимо:
 
 1. Объявить переменную `eventMonitor` в классе [AppDelegate](https://github.com/electro-nick/Connect_ESP_MacOs_StatusBar/blob/master/StatusBar/AppDelegate.swift)
 
@@ -23,20 +26,26 @@ Welcome to the Connect_ESP_MacOs_StatusBar wiki!
           }
         }`
 
+3. Далее в классе `AppDelegate` имплементировать класс `NSPopoverDelegate` и создать 2 функции:
 
+* `func popoverDidShow(_ notification: Notification) { eventMonitor?.start() }`
+* `func popoverDidClose(_ notification: Notification) { eventMonitor?.stop() }`
 
+В них просто останавливаем слушатель кликов когда приложение скрыто в статус бар, и запускаем когда открыто.
 
+### Настройка общения с ESP
 
+Разрешаем соединение с сервером**
 
+![](https://github.com/electro-nick/Connect_ESP_MacOs_StatusBar/blob/master/Images/img1.png)
 
+Объявляем и инициализируем класс **[UDP](https://github.com/electro-nick/Connect_ESP_MacOs_StatusBar/blob/master/StatusBar/UDP.swift)** для общения с ESP.
 
-Для начала необходимо объявить и инициализировать класс **[UDP](https://github.com/electro-nick/Connect_ESP_MacOs_StatusBar/blob/master/StatusBar/UDP.swift)** для общения с **ESP**.
-
-Первое что необходимо это объявить переменную класса udp **вне метода func viewDidLoad()**:
+Объявляем переменную `udp` в классе `StatusBarViewController`:
 
 `var udp: UDP? = nil`
 
-Далее инициализируем класс, прописываем айпи и порт, и передаем слушатель как параметр функции:
+Инициализируем класс `UDP`, прописываем айпи и порт, и передаем слушатель как параметр функции:
 
 _Айпи мы прописывали в arduino IDE. Он статичен._
 
